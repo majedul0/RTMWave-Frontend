@@ -1,0 +1,25 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --rtm-primary: #e60a15;
+  --rtm-bg-dark: #221011;
+  --rtm-text: #ffffff;
+  --rtm-muted: #d2cdd0;
+  --rtm-border: rgba(230, 10, 21, 0.2);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

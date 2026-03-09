@@ -1,0 +1,157 @@
+.meetings-page {
+  min-height: 100vh;
+  background: var(--rtm-bg-dark);
+  color: var(--rtm-text);
+}
+
+.meetings-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.meetings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.meetings-head h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+}
+
+.meetings-head p {
+  margin: 0.2rem 0 0;
+  color: var(--rtm-muted);
+}
+
+.meetings-head button {
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.68rem 1rem;
+  background: var(--rtm-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.meetings-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.meetings-stats article {
+  border: 1px solid var(--rtm-border);
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1rem;
+}
+
+.meetings-stats p {
+  margin: 0;
+  color: var(--rtm-muted);
+  font-size: 0.86rem;
+}
+
+.meetings-stats h3 {
+  margin: 0.3rem 0 0;
+  font-size: 1.5rem;
+}
+
+.meetings-table-card {
+  border: 1px solid var(--rtm-border);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--rtm-border);
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.table-header input {
+  width: min(100%, 280px);
+  border: 1px solid var(--rtm-border);
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  padding: 0.6rem 0.75rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(230, 10, 21, 0.08);
+  font-size: 0.9rem;
+}
+
+th {
+  color: var(--rtm-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+td button {
+  border: 1px solid var(--rtm-border);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+}
+
+.empty-cell {
+  text-align: center;
+  color: var(--rtm-muted);
+}
+
+@media (max-width: 800px) {
+  .meetings-main {
+    padding: 1.2rem 0.8rem 1.6rem;
+  }
+
+  .meetings-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .meetings-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meetings-head button,
+  .table-header input {
+    width: 100%;
+    min-height: 44px;
+  }
+}

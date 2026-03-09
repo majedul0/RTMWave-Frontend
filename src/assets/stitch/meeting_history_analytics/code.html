@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RTMWave | Meeting Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e60a15",
+                        "background-light": "#f8f5f6",
+                        "background-dark": "#0a0505",
+                        "card-dark": "#1a0b0c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0505;
+        }
+        .netflix-gradient {
+            background: linear-gradient(180deg, rgba(230, 10, 21, 0.1) 0%, rgba(10, 5, 5, 0) 100%);
+        }
+        .glass-card {
+            background: rgba(26, 11, 12, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 10, 21, 0.1);
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(230, 10, 21, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex flex-col min-h-screen w-full overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-primary/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-12 py-4">
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-4xl font-bold">movie_filter</span>
+<h2 class="text-2xl font-black leading-tight tracking-tighter uppercase">RTMWave</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Home</a>
+<a class="text-white border-b-2 border-primary pb-1 text-sm font-bold transition-colors" href="#">Meetings</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Analytics</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Team</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="bg-card-dark border border-primary/20 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-primary w-64 placeholder:text-slate-500" placeholder="Search sessions..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-white cursor-pointer hover:text-primary transition-colors">notifications</span>
+<div class="size-9 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="User profile avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYrnuZRjQ4zguWnfbtYiyZahU_QhQDt_kBxPsfNbFNfoMsbxjnySVNoLqaDbR6dYXB_cWbuO9K7DKK6UuYD2Y8gYAlXJZWfAp-08dGJsZLcOLK6p8m4fwhZn_oUt2VNR7mLGOiFmbkJRuXiWIUArCpHKTwTifyycrq98uY4zPREgpQ1bqSfucJpOLVB9vleYOTyPxPaDXztylbtxHnC_5gRb4TJkWEv00mAg7ph41-tsstTPpOZOFAQ5wgWtwUYaZS0SBePZ_enAg"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 border-r border-primary/10 p-6 flex flex-col gap-8 bg-background-dark">
+<div class="flex flex-col gap-2">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest px-3 mb-2">Menu</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border border-primary/20" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-semibold text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">history</span>
+<span class="font-medium text-sm">History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">trending_up</span>
+<span class="font-medium text-sm">Insights</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">videocam</span>
+<span class="font-medium text-sm">Recordings</span>
+</a>
+</div>
+<div class="mt-auto p-4 rounded-xl bg-gradient-to-br from-primary/20 to-transparent border border-primary/20">
+<p class="text-sm font-bold text-white mb-1">Go Pro</p>
+<p class="text-xs text-slate-400 mb-3">Unlock cinematic 4K analytics and unlimited storage.</p>
+<button class="w-full py-2 bg-primary text-white text-xs font-bold rounded hover:bg-primary/90 transition-colors uppercase tracking-wider">Upgrade</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 p-6 md:p-10 space-y-10 netflix-gradient">
+<!-- Hero Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-2">Meeting Analytics</h1>
+<p class="text-slate-400 text-lg max-w-xl font-display">Performance overview and history from your recent RTMWave cinematic sessions.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-black font-bold rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined">download</span>
+                            Export Report
+                        </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group hover:border-primary/40 transition-all">
+<div class="absolute -right-4 -top-4 size-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+<p class="text-slate-400 text-sm font-medium mb-1">Total Minutes</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black text-white">1,240</h3>
+<span class="text-green-500 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>15%
+                            </span>
+</div>
+<div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary glow-red w-3/4"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group hover:border-primary/40 transition-all">
+<p class="text-slate-400 text-sm font-medium mb-1">Sessions This Week</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black text-white">12</h3>
+<span class="text-green-500 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>2%
+                            </span>
+</div>
+<div class="mt-4 flex gap-1 h-6 items-end">
+<div class="flex-1 bg-primary/20 rounded-t h-1/2"></div>
+<div class="flex-1 bg-primary/40 rounded-t h-3/4"></div>
+<div class="flex-1 bg-primary/30 rounded-t h-2/3"></div>
+<div class="flex-1 bg-primary/60 rounded-t h-full"></div>
+<div class="flex-1 bg-primary rounded-t h-5/6"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group hover:border-primary/40 transition-all">
+<p class="text-slate-400 text-sm font-medium mb-1">Avg. Participant Count</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black text-white">6.4</h3>
+<span class="text-primary text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>1%
+                            </span>
+</div>
+<div class="mt-4 flex justify-between text-xs text-slate-500 font-bold uppercase">
+<span>Target: 8.0</span>
+<span class="text-slate-400">80% Reach</span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl relative overflow-hidden group hover:border-primary/40 transition-all">
+<p class="text-slate-400 text-sm font-medium mb-1">Engagement Score</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black text-white">92%</h3>
+<span class="text-green-500 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>4%
+                            </span>
+</div>
+<div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Analytics Chart & List Section -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Daily Minutes Chart -->
+<div class="xl:col-span-1 glass-card p-8 rounded-xl flex flex-col gap-6">
+<div class="flex flex-col gap-1">
+<p class="text-slate-400 text-sm font-medium">Daily Meeting Minutes</p>
+<h4 class="text-4xl font-black text-white">240m</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-slate-500 text-sm">Last 7 Days</span>
+<span class="text-green-500 text-sm font-bold">+10%</span>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-3 h-48 items-end pt-4">
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[60%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[80%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[95%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[40%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[70%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[20%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary/20 rounded-t h-[30%] border-t-2 border-primary"></div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Sun</span>
+</div>
+</div>
+</div>
+<!-- Meeting History List -->
+<div class="xl:col-span-2 glass-card rounded-xl overflow-hidden flex flex-col">
+<div class="px-8 py-6 border-b border-primary/10 flex justify-between items-center bg-white/5">
+<h3 class="text-xl font-bold text-white">Recent Meetings</h3>
+<button class="text-primary text-sm font-bold hover:underline">View All History</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-card-dark/50">
+<tr class="text-slate-500 text-[11px] uppercase tracking-widest font-bold">
+<th class="px-8 py-4">Session Name</th>
+<th class="px-8 py-4">Date &amp; Time</th>
+<th class="px-8 py-4">Participants</th>
+<th class="px-8 py-4">Duration</th>
+<th class="px-8 py-4">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr class="group hover:bg-primary/5 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">movie</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Post-Production Sync</p>
+<p class="text-slate-500 text-xs">Cinematic Review</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-slate-300 text-sm">Oct 24, 2023</p>
+<p class="text-slate-500 text-xs">02:30 PM</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4lGTUKoTlMIodh2TNCV5cN5IAR73LIyRZj3OYXVCo29nAJFfrpOr6sICXBqtYKRnXqr2OYnPiPpnGqNzkrcxpXfYDEkUwIKfVg2pRqR3PBkdh5_Hp_DlFv8X1kSymlCqcGzxnjz_NeQKP3hWkVwankE8yweXeoLAGmIGDcJiP3ThqZSHm0qc-Fvazf4raelnHr4NWfqf_iOp_KvD464MCF2p1Dk3TVuv8H7hopKT64cEjMCTHMTIwBfwwsX6e3fIVB_bMU4tZ4Kk"/>
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIH8nMH8oD59efjmrZBV0_bCC4PXZ-SGKG9173YUkTfpT866MMDxyutFLq4jYisrIUGsDeZqHOqr5UUJ0S-rn-oLG8mVxjrlbo0uRYZpmp40_4MvqbufMl4qqGpHT9i6xEU2WXiR0VGR_haGQcIyYI4VElZOwQuE3_Lwd9IoYT0kSszjol8ZMNWO7T4tc8V8W3rLvuyN0sQf-Bx-ZZ9rQtDAIGovA-9WVbDAkmdW4jwGkFzkz9TE_BDvIZ7RnvcisulL2UdwRvxWg"/>
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNhpUg0alwoQCh5vgnt1QF0lbMMTIzCzRXZiza1djVd5GldmnXGmY33Z6hYY3wBctSuWZChK2TqIBBmB9dnrnj9w4g-vAVuNCwCqh2sh_7m0s43OaaeuU1fZ9YtTi6uGwCYlX-iAmrRMqQcLZBl6wbx6mJgLiHYmO7oBFbW4VQGm7RnSjGkJoaO0AqsaSl0zDS71f_LZjHEpbqItC7Siq8zU9FrXyA_YqXD7sS1QT81dZN9YuEvDI4YZK72rmmW6i5B3OtLyx4i9w"/>
+<div class="size-8 rounded-full border-2 border-card-dark bg-slate-800 flex items-center justify-center text-[10px] font-bold">+5</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-xs font-bold">45 min</span>
+</td>
+<td class="px-8 py-5">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors cursor-pointer">play_circle</button>
+</td>
+</tr>
+<tr class="group hover:bg-primary/5 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">campaign</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Marketing Strategy Q4</p>
+<p class="text-slate-500 text-xs">Brand Refresh</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-slate-300 text-sm">Oct 23, 2023</p>
+<p class="text-slate-500 text-xs">10:00 AM</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb2eRFt5J1BZypsEht09gviqreXTYj95xgH9zlfqrNnNIWTY9xiUrng2bMM83aGbnFkWp6Yvp7yj7VmTkzhUhHMPRQYQjWwwTbHgSf9sOjjaXkkbkbMws6qJMkhj-Fkod2g5lxL22q8FZBRonD_k03Jitsp7VK0t80nBaa8oBa96IcAi5JY6yL3SknkBm3BPAgSKiikE1iw5RCEl7RtRwKYM8-kd8W3enOTRPs-jOg1DhfEXtizhfMEuFdRkAUvkQbidiequk2Uv4"/>
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt64upUWdG4tFMCjIlWK7VDqDeDqZzRUXxPhXXHs1qe6n_Ap93iq_YsfgcDqPTpYrrRbJAA2Fv4oaxrKnBsYdBm3TOg4MhYcnpriDNE5ILfXCROCpIo6NjQFKXqnbP5X18qAe7o8tGLv8aUDrpP6TpMne1oCr3rKi9ZbnlLJCw_4wQTd38NXtokWYmR0CaaJUcKNeCeQLPXQNzph-gd3fsttyC-c1L40eLITn-UHhd7t57gi0jvIPlBe6_SygLEUejmOp352IS-uE"/>
+<div class="size-8 rounded-full border-2 border-card-dark bg-slate-800 flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-xs font-bold">1h 12m</span>
+</td>
+<td class="px-8 py-5">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors cursor-pointer">play_circle</button>
+</td>
+</tr>
+<tr class="group hover:bg-primary/5 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">engineering</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Tech Infrastructure Review</p>
+<p class="text-slate-500 text-xs">Back-end Update</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-slate-300 text-sm">Oct 22, 2023</p>
+<p class="text-slate-500 text-xs">04:15 PM</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy8McsaMwW28wGimi3F3qMIAbGrnM2UC_YdWUcwNe7M_qJJHaRhXR2b5IDL5oLW4DASidstW2KAFOY8DllC-EZwfmoNQtJG3lu6ARf2O2Tm08_iUXw8W44KWgDVDHBgbCqPYKalDCV6OHmAY-9CW3aFWc7rCPZyr7R625Bi5efBHLQCoM7uiHU2bIqrrCcDjXckQ5tej1EejKLTc9oqmHpXAJIfKxHawe6Zjrm4GjDeC1K-zycxk_JsvYq4uyG70YBBxqo_VTUR20"/>
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 7" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAK806U7kLnJp5jdi4atyvyvCYoL-F2bpyLEYBg-CM3KGNmN2tF1jwDPVswZkCS9uo5voguGKHtcgO7hkIE3Zj4idR7VlUmWFkxXYQBVxrqMTxVsNimBFSsFvL9iBIf-0ptfhz5fIVU39qAeYPdTPB0gjNIX1rgJvJjNDdGYJAl-N5RlghrDpN7hrzN7TcXEh07wF_Z7eHc_PtM-K-4NjlTwheke2CmblJihz79zTTjalwCzXX9Anho5xHBxwgdjjRx6OyWe1B3r8"/>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-xs font-bold">30 min</span>
+</td>
+<td class="px-8 py-5">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors cursor-pointer">play_circle</button>
+</td>
+</tr>
+<tr class="group hover:bg-primary/5 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Weekly All-Hands</p>
+<p class="text-slate-500 text-xs">General Updates</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-slate-300 text-sm">Oct 21, 2023</p>
+<p class="text-slate-500 text-xs">09:00 AM</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex -space-x-2">
+<img alt="Avatar" class="size-8 rounded-full border-2 border-card-dark" data-alt="Participant avatar 8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXEo9sbeNDQZ2jhSPKkjUrkjqaYbzCokSqUJ1GguVw_wh0zRsKjmGX67b6b-hIgRfjxAGaqBs30gtE4iWZaYiBpdaj757ypnQmsDlgyU5vppaCS--41RF4Xi6dYP1DoVRvHMfJqH3h_b2SRQBiV0R19iRy1kESVf3G8S1Kb4CnNj2R2uQQ52AY2KeIogqjQlPF2hWwjFfnReTMYTueBTz4Zddq_N-n6T0qsiORhFBkCx_5JIVVKazWI6Vbx0VvRsQbvHKZnGdy2Oo"/>
+<div class="size-8 rounded-full border-2 border-card-dark bg-primary flex items-center justify-center text-[10px] font-bold">+24</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-xs font-bold">58 min</span>
+</td>
+<td class="px-8 py-5">
+<button class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors cursor-pointer">play_circle</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-card-dark/30 border-t border-primary/5 flex items-center justify-between text-xs font-medium text-slate-500">
+<p>Showing 4 of 128 meetings</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-slate-800 rounded hover:bg-slate-700">Prev</button>
+<button class="px-3 py-1 bg-slate-800 rounded hover:bg-slate-700">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-primary/10 bg-background-dark py-8 px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-primary opacity-50 grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-2xl">movie_filter</span>
+<p class="text-sm font-black uppercase tracking-tighter">RTMWave</p>
+</div>
+<p class="text-slate-500 text-sm font-medium">© 2023 RTMWave Cinematic Analytics. All rights reserved.</p>
+<div class="flex gap-6 text-slate-400 text-sm">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</footer>
+</div>
+</body></html>

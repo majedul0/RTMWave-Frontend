@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RTMWave Brand Identity Showcase</title>
+<!-- BEGIN: Tailwind CSS & Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E50914', // Classic Netflix-style vibrant red
+            brandBlack: '#000000',
+            brandDarkGrey: '#141414',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+<!-- END: Tailwind CSS & Config -->
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="brand-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+    
+    .logo-text {
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+  </style>
+<style data-purpose="layout-animations">
+    .hover-scale {
+      transition: transform 0.3s ease-in-out;
+    }
+    .hover-scale:hover {
+      transform: scale(1.05);
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-brandBlack text-white min-h-screen font-sans">
+<!-- BEGIN: MainHeader -->
+<header class="py-12 px-6 text-center border-b border-white/10" data-purpose="page-header">
+<h1 class="text-4xl md:text-6xl logo-text text-brandRed mb-2">RTMWave</h1>
+<p class="text-gray-400 uppercase tracking-widest text-sm font-semibold">Brand Identity &amp; Visual System</p>
+</header>
+<!-- END: MainHeader -->
+<main class="max-w-7xl mx-auto px-6 py-16 space-y-24">
+<!-- BEGIN: HeroSection -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" data-purpose="hero-concept">
+<div class="space-y-6">
+<h2 class="text-3xl font-bold border-l-4 border-brandRed pl-4">The Aesthetic Concept</h2>
+<p class="text-lg text-gray-300 leading-relaxed">
+          Inspired by the high-contrast, cinematic intensity of classic noir and modern digital streaming, RTMWave blends sophisticated noir aesthetics with the energetic pulse of digital signal processing. 
+        </p>
+<div class="flex gap-4">
+<div class="h-12 w-12 bg-brandRed rounded-full" title="Core Red"></div>
+<div class="h-12 w-12 bg-white rounded-full" title="Pure Light"></div>
+<div class="h-12 w-12 bg-brandDarkGrey rounded-full border border-gray-700" title="Deep Signal"></div>
+</div>
+</div>
+<!-- Inspiration Image Reference -->
+<div class="relative group" data-purpose="inspiration-reference">
+<div class="absolute -inset-1 bg-brandRed rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+<img alt="Visual Style Inspiration" class="relative rounded-lg shadow-2xl w-full object-cover aspect-[4/5] md:aspect-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxFdo3Nb8uMKgQVX1cVzQhHHD11MrUbluvEOoqtgp_3Z8BJ4j8SxV0I_Z_xfg__mqgw0EPKdjUm6JEVinLCPa9Mvm9eeA43yg01taUBN3vv7wki0qioAf0lxAsAxuUxciBVsuyxFo21SSBoXNMlrPCr9tMFuEWgm1Wpsk0I6KF6OMapDpaNjT0kJZupSdmRAey8U3ciZsuRqMZq5j5UA4K1RGokbMX2lUE8TqQuo2Vgc8rA3T8VXejDgLhQF0KvDFtW8KKyKDQ3Ro"/>
+<p class="mt-4 text-xs text-gray-500 italic text-center">Style Reference: High-contrast portraiture and moody color blocking.</p>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: LogoShowcaseSection -->
+<section class="space-y-12" data-purpose="logo-variations">
+<div class="text-center">
+<h2 class="text-2xl font-bold uppercase tracking-widest mb-2">Logo Variations</h2>
+<div class="h-1 w-24 bg-brandRed mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Dark Context -->
+<div class="bg-brandDarkGrey p-12 rounded-xl flex flex-col items-center justify-center space-y-8 border border-white/5 shadow-inner" data-purpose="dark-background-test">
+<span class="text-xs text-gray-500 self-start uppercase font-bold">On Dark Background</span>
+<!-- Standalone Icon -->
+<div class="hover-scale cursor-pointer" data-purpose="logo-icon-only">
+<svg fill="none" height="80" viewbox="0 0 100 100" width="80" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C10 50 25 20 50 50C75 80 90 50 90 50" stroke="#E50914" stroke-linecap="round" stroke-width="12"></path>
+<circle cx="50" cy="50" fill="white" r="10"></circle>
+</svg>
+</div>
+<!-- Full Text Logo -->
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-4">
+<svg fill="none" height="40" viewbox="0 0 100 100" width="40" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C10 50 25 20 50 50C75 80 90 50 90 50" stroke="#E50914" stroke-linecap="round" stroke-width="12"></path>
+</svg>
+<span class="logo-text text-4xl">RTM<span class="text-brandRed">Wave</span></span>
+</div>
+</div>
+</div>
+<!-- Light Context -->
+<div class="bg-white p-12 rounded-xl flex flex-col items-center justify-center space-y-8 shadow-2xl" data-purpose="light-background-test">
+<span class="text-xs text-gray-400 self-start uppercase font-bold">On Light Background</span>
+<!-- Standalone Icon -->
+<div class="hover-scale cursor-pointer" data-purpose="logo-icon-only-light">
+<svg fill="none" height="80" viewbox="0 0 100 100" width="80" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C10 50 25 20 50 50C75 80 90 50 90 50" stroke="#E50914" stroke-linecap="round" stroke-width="12"></path>
+<circle cx="50" cy="50" fill="black" r="10"></circle>
+</svg>
+</div>
+<!-- Full Text Logo -->
+<div class="flex flex-col items-center text-brandBlack">
+<div class="flex items-center gap-4">
+<svg fill="none" height="40" viewbox="0 0 100 100" width="40" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C10 50 25 20 50 50C75 80 90 50 90 50" stroke="#000" stroke-linecap="round" stroke-width="12"></path>
+</svg>
+<span class="logo-text text-4xl">RTM<span class="text-brandRed">Wave</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: LogoShowcaseSection -->
+<!-- BEGIN: BrandAttributesSection -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8" data-purpose="brand-pillars">
+<div class="p-8 border border-white/10 rounded-lg hover:border-brandRed transition-colors">
+<h3 class="text-xl font-bold mb-4 text-brandRed italic uppercase">Energetic</h3>
+<p class="text-gray-400">The wave icon signifies constant motion and the vibrant pulse of high-frequency data streaming.</p>
+</div>
+<div class="p-8 border border-white/10 rounded-lg hover:border-brandRed transition-colors">
+<h3 class="text-xl font-bold mb-4 text-brandRed italic uppercase">Modern</h3>
+<p class="text-gray-400">A minimal, sans-serif approach ensures clarity across all digital interfaces and physical touchpoints.</p>
+</div>
+<div class="p-8 border border-white/10 rounded-lg hover:border-brandRed transition-colors">
+<h3 class="text-xl font-bold mb-4 text-brandRed italic uppercase">Professional</h3>
+<p class="text-gray-400">Deep blacks and stark whites ground the brand, providing a mature foundation for the electric red accents.</p>
+</div>
+</section>
+<!-- END: BrandAttributesSection -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="mt-20 py-12 border-t border-white/10 text-center text-gray-500 text-sm" data-purpose="footer">
+<div class="mb-4 flex justify-center items-center gap-2">
+<svg fill="none" height="24" viewbox="0 0 100 100" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C10 50 25 20 50 50C75 80 90 50 90 50" stroke="currentColor" stroke-linecap="round" stroke-width="12"></path>
+</svg>
+<span class="font-bold tracking-tighter uppercase">RTMWave Identity System v1.0</span>
+</div>
+<p>© 2023 RTMWave. Digital Signal Media Corp.</p>
+</footer>
+<!-- END: Footer -->
+</body></html>
